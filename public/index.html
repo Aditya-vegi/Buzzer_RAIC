@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>IGNITE Buzzer · RAIC</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--void:#07060b;--ember:#ff5a1f;--amber:#ffb020;--violet:#7c3aed;--bone:#f3ece0;--mu:#a59d95;--ln:rgba(243,236,224,.14);--go:#16c562}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--void);color:var(--bone);font:500 16px/1.4 "Bricolage Grotesque",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 90% 0,rgba(124,58,237,.28),transparent),radial-gradient(70% 50% at 10% 100%,rgba(255,90,31,.25),transparent);z-index:-2}
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{max-width:520px;margin:0 auto;padding:14px 18px 40px}
+.hero{text-align:center;padding:6px 0 10px}
+.hero img.ig{width:min(46vw,190px);mix-blend-mode:screen;animation:fl 5s ease-in-out infinite}
+.hero img.rc{display:block;width:min(70vw,300px);margin:-6px auto 0;mix-blend-mode:screen;opacity:.92}
+@keyframes fl{50%{transform:translateY(-8px)}}
+h2{font-size:15px;font-weight:700;color:var(--mu);margin:22px 0 4px;letter-spacing:.02em}
+h1{font-size:30px;font-weight:800;margin:10px 0 4px;letter-spacing:-.02em}
+input{width:100%;font:inherit;color:var(--bone);background:rgba(255,255,255,.06);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:6px 0;outline:0}
+input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.25)}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 18px;color:#1a0a02;background:linear-gradient(135deg,var(--amber),var(--ember));cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+button.g{background:transparent;color:var(--bone);border:1px solid var(--ln)}
+button.go{background:var(--go);color:#02210f}button.stop{background:#e5484d;color:#fff}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.room{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--ln);animation:in .4s both}
+.room b{font-size:18px}.sub{color:var(--mu);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b625b;margin-right:6px}.dot.on{background:var(--go);box-shadow:0 0 10px var(--go)}
+.room.sel{border-left:3px solid var(--amber);padding-left:10px}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+.err{color:#ff7b7b;min-height:22px;font-size:14px}
+.buzzwrap{display:grid;place-items:center;margin:18px 0 8px;position:relative}
+#buzz{width:min(68vw,270px);aspect-ratio:1;border-radius:50%;font-size:38px;font-weight:800;letter-spacing:.06em;color:#fff;background:radial-gradient(circle at 35% 28%,#3a3631,#18150f);border:2px solid var(--ln);position:relative;z-index:1;transition:transform .08s,box-shadow .2s}
+#buzz.live{background:radial-gradient(circle at 35% 28%,#5dffa0,var(--go) 55%,#0a7a3a);border-color:#9affc4;box-shadow:0 10px 0 #095c2b,0 0 50px rgba(22,197,98,.6);color:#02210f}
+#buzz.live:active{transform:translateY(8px);box-shadow:0 2px 0 #095c2b,0 0 70px rgba(22,197,98,.8)}
+#buzz.done{background:linear-gradient(135deg,var(--violet),var(--ember));font-size:24px;border-color:transparent;box-shadow:0 0 40px rgba(124,58,237,.5)}
+.ring{position:absolute;width:min(68vw,270px);aspect-ratio:1;border-radius:50%;border:2px solid var(--go);opacity:0;pointer-events:none}
+.live~.ring,.wrapLive .ring{animation:rg 1.8s ease-out infinite}.wrapLive .ring:nth-of-type(3){animation-delay:.9s}
+@keyframes rg{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+.status{text-align:center;color:var(--mu);min-height:24px}
+.win{text-align:center;margin:14px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,176,32,.18),rgba(255,90,31,.14));border:1px solid rgba(255,176,32,.4);animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+.win .nm{font-size:clamp(28px,9vw,46px);font-weight:800;line-height:1.1;word-break:break-word}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.b{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--ln);animation:in .35s both}
+.b .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.08);flex:none}
+.b:first-child .n{background:var(--amber);color:#1a0a02}.b.me{color:var(--amber)}
+.b .t{margin-left:auto;color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
+.big .win .nm{font-size:clamp(40px,12vw,72px)}.big{max-width:760px}
+#conn{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;font-size:12px;color:var(--mu)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<canvas id="fx"></canvas><div id="conn"><span class="dot"></span><span id="ct">live</span></div>
+<main id="m">
+<div class="hero"><img class="ig" src="/ignite.jpg" alt="IGNITE"><img class="rc" src="/raic.jpg" alt="Raghu Artificial Intelligence Club"></div>
+
+<section id="a-login" class="hide"><h1>Host panel</h1><input id="apw" type="password" placeholder="Admin password"><div class="err" id="aer"></div><button style="width:100%" id="alog">Open host panel</button></section>
+<section id="a-main" class="hide">
+  <h1>Host panel</h1>
+  <h2>Create a room</h2>
+  <input id="rn" placeholder="Room name, e.g. Room 1" maxlength="30"><input id="rp" placeholder="Room password" maxlength="40">
+  <button style="width:100%" id="rc">Create room</button>
+  <h2>Rooms</h2><div id="alist"></div>
+  <div id="abox"></div>
+</section>
+
+<section id="s-list" class="hide"><h1>Pick your room</h1><div id="slist"></div></section>
+<section id="s-join" class="hide"><button class="g" id="jb">Back</button><h1 id="jt"></h1>
+  <input id="nm" placeholder="Your name" maxlength="24" autocomplete="name"><input id="pw" type="password" placeholder="Room password"><div class="err" id="jer"></div>
+  <button style="width:100%" id="jgo">Enter room</button></section>
+<section id="s-room" class="hide"><button class="g" id="rb">Leave room</button><h1 id="rt"></h1>
+  <div class="status" id="wn"></div><div class="buzzwrap" id="bw"><div class="ring"></div><div class="ring"></div><button id="buzz">WAIT</button></div>
+  <div class="status" id="st"></div><div id="sbox"></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),ADM=location.pathname.startsWith('/admin');
+const sv=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const sid=sv('sid')||(sv('sid',crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)),sv('sid'));
+let rooms=[],sel=null,tok=null,inRoom=null,round=-1,buzzed=false,mine=false,ac=null,wl='';
+const show=id=>['a-login','a-main','s-list','s-join','s-room'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+function h(t,p,...k){const e=document.createElement(t);for(const a in p||{})a==='class'?e.className=p[a]:a.startsWith('on')?e.addEventListener(a.slice(2),p[a]):e[a]=p[a];k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e}
+const api=async(a,body,adm,qs)=>{const o={headers:{}};if(body){o.method='POST';o.headers['content-type']='application/json';o.body=JSON.stringify(body)}if(adm)o.headers['x-admin']=sv('apw')||'';
+  for(let i=0;i<3;i++){try{const r=await fetch('/api?a='+a+(qs||''),o);const j=await r.json();$('ct').textContent='live';document.querySelector('#conn .dot').className='dot on';return j}catch(e){$('ct').textContent='reconnecting…';document.querySelector('#conn .dot').className='dot';await new Promise(r=>setTimeout(r,300*(i+1)))}}return{err:'offline'}};
+function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const loop=(fn,ms)=>{const t=async()=>{try{await fn()}catch(e){}setTimeout(t,ms*(.8+Math.random()*.4))};t()};
+const winNode=w=>w?h('div',{class:'win',key:w.i},h('div',{class:'sub'},'Buzzed first'),h('div',{class:'nm'},'🥇 '+w.name),h('div',{class:'sub'},(w.ms/1000).toFixed(3)+' s after start')):null;
+/* student */
+async function pollRooms(){const j=await api('rooms');if(!j.rooms)return;rooms=j.rooms;ADM?renderAdminList():renderList()}
+function renderList(){
+  if(inRoom||!$('s-join').classList.contains('hide'))return;$('s-list').classList.contains('hide')&&show('s-list');
+  $('slist').replaceChildren(...(rooms.length?rooms.map(r=>h('div',{class:'room'},h('div',{},h('b',{},r.name),h('div',{class:'sub'},h('span',{class:'dot'+(r.state==='open'?' on':'')}),r.state==='open'?'Buzzer live':'Waiting for host')),h('button',{onclick:()=>openJoin(r)},'Join'))):[h('p',{class:'sub'},'No rooms yet. Your host will open one soon.')]));
+}
+function openJoin(r){beep(1,.01);$('jt').textContent=r.name;$('nm').value=sv('name')||'';$('pw').value='';$('jer').textContent='';
+  $('jgo').onclick=async()=>{const name=$('nm').value.trim();if(!name){$('jer').textContent='Enter your name';return}sv('name',name);beep(1,.01);
+    const j=await api('join',{room:r.id,name,pw:$('pw').value,sid});if(j.err){$('jer').textContent=j.err;return}
+    tok=j.token;inRoom=r.id;round=-1;$('rt').textContent=r.name;show('s-room')};show('s-join')}
+async function pollState(){
+  if(!inRoom)return;const s=await api('state',null,false,'&room='+inRoom);if(s.err)return;
+  const open=s.state==='open';
+  if(s.round!==round){round=s.round;buzzed=false;mine=false;if(open){beep(880,.22);navigator.vibrate&&navigator.vibrate([70,40,70])}}
+  if(s.win&&s.win.i===sid){mine=true;buzzed=true}
+  const b=$('buzz');b.className=open&&!buzzed?'live':buzzed?'done':'';$('bw').classList.toggle('wrapLive',open&&!buzzed);
+  b.disabled=!open||buzzed;b.textContent=mine?'FIRST! 🥇':buzzed?'Buzzed!':open?'BUZZ':'WAIT';
+  $('st').textContent=s.win?(mine?'You hit it first!':'Too late. Someone was faster.'):open?'Be the first to buzz!':s.state==='closed'?'Round stopped':'Waiting for the host to start';
+  $('sbox').replaceChildren(...(s.win?[winNode(s.win)]:[]));
+}
+$('buzz').addEventListener('pointerdown',async e=>{if(e.currentTarget.disabled||buzzed)return;buzzed=true;navigator.vibrate&&navigator.vibrate(50);
+  $('buzz').textContent='Buzzed!';$('buzz').className='done';
+  const j=await api('buzz',{token:tok});if(j.first)mine=true;pollState()});
+$('jb').onclick=()=>{show('s-list');renderList()};
+$('rb').onclick=()=>{inRoom=null;tok=null;show('s-list');renderList()};
+/* admin */
+function renderAdminList(){
+  $('alist').replaceChildren(...(rooms.length?rooms.map(r=>h('div',{class:'room'+(r.id===sel?' sel':''),onclick:()=>{sel=r.id;$('abox').replaceChildren();renderAdminList();pollAdmin()}},
+    h('div',{},h('b',{},r.name),h('div',{class:'sub'},h('span',{class:'dot'+(r.state==='open'?' on':'')}),r.state==='open'?'LIVE · round '+r.round:r.state==='closed'?'Stopped':'Idle')),
+    h('div',{class:'row',style:'flex:none'},h('button',{class:'go',onclick:async e=>{e.stopPropagation();sel=r.id;await api('start',{room:r.id},1);pollRooms();pollAdmin()}},'Start'),h('button',{class:'stop',onclick:async e=>{e.stopPropagation();await api('stop',{room:r.id},1);pollRooms()}},'Stop'),h('button',{class:'g',onclick:async e=>{e.stopPropagation();if(confirm('Delete '+r.name+'?')){await api('del',{room:r.id},1);pollRooms()}}},'✕')))):[h('p',{class:'sub'},'No rooms yet.')]));
+}
+async function pollAdmin(){if(!sel)return;const s=await api('state',null,false,'&nc='+Date.now()+'&room='+sel);if(s.err)return;
+  $('abox').replaceChildren(h('h2',{},'Who hit first'),s.win?winNode(s.win):h('p',{class:'sub'},s.state==='open'?'Waiting for the first buzz…':'Press Start to begin a round.'))}
+$('rc').onclick=async()=>{if(!$('rn').value.trim()||!$('rp').value)return;await api('create',{name:$('rn').value,pw:$('rp').value},1);$('rn').value=$('rp').value='';pollRooms()};
+async function login(){const j=await api('auth',null,1);if(j.ok){show('a-main');pollRooms()}else{sv('apw','');$('aer').textContent='Wrong password';show('a-login')}}
+$('alog').onclick=()=>{sv('apw',$('apw').value);login()};
+if(ADM){$('m').classList.add('big');show('a-login');if(sv('apw'))login();loop(pollRooms,2000);loop(pollAdmin,800)}
+else{show('s-list');loop(pollRooms,2000);loop(pollState,800)}
+/* embers */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('fx'),x=c.getContext('2d');let w,hh,P=[];
+const rs=()=>{w=c.width=innerWidth;hh=c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<46;i++)P.push({x:Math.random()*w,y:Math.random()*hh,r:Math.random()*2+.6,v:Math.random()*.5+.2,a:Math.random()});
+(function f(){x.clearRect(0,0,w,hh);for(const p of P){p.y-=p.v;p.x+=Math.sin(p.y/40)*.3;if(p.y<-5){p.y=hh+5;p.x=Math.random()*w}x.fillStyle='rgba(255,'+(120+p.a*100|0)+',40,'+(.25+p.a*.5)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)})()})();
+</script></body></html>
